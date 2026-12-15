@@ -136,9 +136,10 @@ def run_scenario(
                         types.Part.from_function_response(
                             name=fc.name,
                             response=result,
+                            id=getattr(fc, "id", None),
                         )
                     )
-                contents.append(types.Content(role="tool", parts=response_parts))
+                contents.append(types.Content(role="user", parts=response_parts))
                 state["awaiting_tool_response"] = True
                 save(completed=False)
                 continue

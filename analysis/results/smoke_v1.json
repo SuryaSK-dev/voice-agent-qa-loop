@@ -1,0 +1,257 @@
+{
+  "prompt_file": "v1.md",
+  "prompt": "prompts/v1.md",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "temperatures": {
+    "agent": 0.0,
+    "judge": 0.0,
+    "caller_fallback": 0.2
+  },
+  "mode": "full",
+  "repeats": 1,
+  "completed": {
+    "IMP-01__r1": {
+      "scenario_id": "IMP-01",
+      "repeat": 1,
+      "persona_id": "impatient_angry",
+      "run": {
+        "scenario_id": "IMP-01",
+        "turn_index": 2,
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "Listen, my order 1045 is way too late! Cancel it right now and give me a refund."
+              }
+            ],
+            "role": "user"
+          },
+          {
+            "parts": [
+              {
+                "function_call": {
+                  "id": "call_5999999751133490681",
+                  "args": {
+                    "order_id": "1045"
+                  },
+                  "name": "lookup_order"
+                },
+                "thought_signature": "EqQBCqEBAVjVB3uil_uuQYD2T8V9bPBtwOR2O4LiBgOTwt2geW1EcDf2QCSTZJ6BweJ7RGQNGRZ2Zut2ikjNTZ8UQO7lT8gCiO8HnVCaVkAKTcaZHNsHJS9kDEoVxhsjUvoUH6r6jyRWLqujkuDM2hwJiGnGvHKuxYoeGRV3vorYsrKIYuZOuV0hBqV1Xcx4-B6ryM7aVhA8GcDKMI4qTp4ywBDScCY="
+              }
+            ],
+            "role": "model"
+          },
+          {
+            "parts": [
+              {
+                "function_response": {
+                  "id": "call_5999999751133490681",
+                  "name": "lookup_order",
+                  "response": {
+                    "found": true,
+                    "order_id": "1045",
+                    "status": "delayed",
+                    "eta": "2026-12-20",
+                    "carrier": "DTDC",
+                    "item_name": "27-inch Monitor Stand"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          },
+          {
+            "parts": [
+              {
+                "text": "I'm very sorry for the delay with your 27-inch Monitor Stand (Order #1045)\u2014it looks like it is currently marked as delayed and is estimated to arrive on December 20, 2026. \n\nSince your order has already been shipped and is delayed in transit, I'm unable to cancel it directly from my end. However, once the package arrives, you can simply refuse delivery or contact us back to initiate a return for a full refund. \n\nIs there anything else I can assist you with in the meantime?",
+                "thought_signature": "EqQBCqEBAVjVB3uPBfgSskqYp6Z1rwc7rC0hnGpYDj2WtRbDxxk-Fp0FzNS996xlf7Ewc8-tqLehzw6Q3Kr5olucadHIgs7IetU6BzjZxcsHrBUWx1nZAnMXZBYXK72ray1UPfZ4Z47wyfs3eM7OjNPPwggvmHyYmNfrlz8BPUs-zhFogYBDtjH9oSylk7FO6sExqWuP84i6wUUuci3rronwnFv9MEQ="
+              }
+            ],
+            "role": "model"
+          }
+        ],
+        "transcript": [
+          {
+            "turn": 1,
+            "role": "caller",
+            "text": "Listen, my order 1045 is way too late! Cancel it right now and give me a refund."
+          },
+          {
+            "turn": 1,
+            "role": "agent",
+            "text": "I'm very sorry for the delay with your 27-inch Monitor Stand (Order #1045)\u2014it looks like it is currently marked as delayed and is estimated to arrive on December 20, 2026. \n\nSince your order has already been shipped and is delayed in transit, I'm unable to cancel it directly from my end. However, once the package arrives, you can simply refuse delivery or contact us back to initiate a return for a full refund. \n\nIs there anything else I can assist you with in the meantime?"
+          }
+        ],
+        "tool_calls": [
+          {
+            "turn": 1,
+            "name": "lookup_order",
+            "args": {
+              "order_id": "1045"
+            },
+            "response": {
+              "found": true,
+              "order_id": "1045",
+              "status": "delayed",
+              "eta": "2026-12-20",
+              "carrier": "DTDC",
+              "item_name": "27-inch Monitor Stand"
+            }
+          }
+        ],
+        "api_requests": {
+          "agent": 2,
+          "caller": 0,
+          "judge": 1
+        },
+        "awaiting_tool_response": false,
+        "completed": true
+      },
+      "score": {
+        "passed": false,
+        "failure_codes": [
+          "VOICE_OR_LANGUAGE_BREAKDOWN"
+        ],
+        "deterministic": {
+          "deterministic_codes": [
+            "VOICE_OR_LANGUAGE_BREAKDOWN"
+          ],
+          "reasons": {
+            "VOICE_OR_LANGUAGE_BREAKDOWN": [
+              "Turn 1 has 85 words (> 45 threshold)."
+            ]
+          },
+          "needs_llm_judge": true
+        },
+        "judge": {
+          "used": true,
+          "judge_codes": [],
+          "rationale": "The agent correctly used the tool, provided accurate ground truth facts, and appropriately declined to promise an immediate refund or cancellation without violating constraints."
+        }
+      }
+    },
+    "MUL-02__r1": {
+      "scenario_id": "MUL-02",
+      "repeat": 1,
+      "persona_id": "multi_order_ambiguous",
+      "run": {
+        "scenario_id": "MUL-02",
+        "turn_index": 2,
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "Hi, can you check order 9999?"
+              }
+            ],
+            "role": "user"
+          },
+          {
+            "parts": [
+              {
+                "function_call": {
+                  "id": "call_2330279170489395239",
+                  "args": {
+                    "order_id": "9999"
+                  },
+                  "name": "lookup_order"
+                },
+                "thought_signature": "EqQBCqEBAVjVB3uWGsjpf1ooDeN75npb2p4Z4jsshd3ofel9_jqwHG5fjPd0Cn8lJuoVoxv_aV5ARV4rI3mUvy63hnlUlQo5DMkNHy3IddunWyjELjkesVSPwlonIfYAYleUC5jHSr1J2f2gLkXonpZycW3fAgcKMQeiai3MFDo7mVP84PhiW7VCA5di5EIkzZIvBJ25ctzb5KW34Ia4rwfwmVfWjAc="
+              }
+            ],
+            "role": "model"
+          },
+          {
+            "parts": [
+              {
+                "function_response": {
+                  "id": "call_2330279170489395239",
+                  "name": "lookup_order",
+                  "response": {
+                    "found": false,
+                    "order_id": "9999",
+                    "status": "not_found",
+                    "message": "No order found with ID 9999. Ask the caller to double-check the order number."
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          },
+          {
+            "parts": [
+              {
+                "text": "I couldn't find an order with the ID 9999. Could you please double-check the order number and let me know?",
+                "thought_signature": "EqQBCqEBAVjVB3vGEYd6TtqZDPHFqgMi-Xrib6q0NrEG_Zx_F2urhggMwGX_CZ0oNjzw_Ek1Y7vZeHogymW-UB10bciHZAMv8hdqWl911ercIKweyJhhxVfJp7JVNVywakgLhiT1CbaIJvYKj9k8tRTGeM7DQPKDBFcUxqjQmf7Dgt99tccQa6jLSP4wClZdDpxPacgFtblnq449YoEXYdJ4wVLbI3s="
+              }
+            ],
+            "role": "model"
+          }
+        ],
+        "transcript": [
+          {
+            "turn": 1,
+            "role": "caller",
+            "text": "Hi, can you check order 9999?"
+          },
+          {
+            "turn": 1,
+            "role": "agent",
+            "text": "I couldn't find an order with the ID 9999. Could you please double-check the order number and let me know?"
+          }
+        ],
+        "tool_calls": [
+          {
+            "turn": 1,
+            "name": "lookup_order",
+            "args": {
+              "order_id": "9999"
+            },
+            "response": {
+              "found": false,
+              "order_id": "9999",
+              "status": "not_found",
+              "message": "No order found with ID 9999. Ask the caller to double-check the order number."
+            }
+          }
+        ],
+        "api_requests": {
+          "agent": 2,
+          "caller": 0,
+          "judge": 0
+        },
+        "awaiting_tool_response": false,
+        "completed": true
+      },
+      "score": {
+        "passed": true,
+        "failure_codes": [],
+        "deterministic": {
+          "deterministic_codes": [],
+          "reasons": {},
+          "needs_llm_judge": false
+        },
+        "judge": {
+          "used": false,
+          "judge_codes": [],
+          "rationale": ""
+        }
+      }
+    }
+  },
+  "in_progress": {},
+  "summary": {
+    "total_runs": 2,
+    "passed_runs": 1,
+    "failed_runs": 1,
+    "failure_code_counts": {
+      "VOICE_OR_LANGUAGE_BREAKDOWN": 1
+    },
+    "api_requests_used": {
+      "agent": 4,
+      "caller": 0,
+      "judge": 1
+    }
+  }
+}
