@@ -19,3 +19,11 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+
+# Call recordings
+*.wav
+*.mp3
+*.ogg
+*.m4a
+recordings/
+analysis/recordings/
